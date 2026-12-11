@@ -20,3 +20,5 @@
 2. Melhorar algoritmo e criar interpretação dos acentos.
 3. Adaptar mapeamento MIDI no Logic e Addictive Drums 2.
 4. Configurar sincronização doméstica no High Sierra.
+
+- Analisador RMS por janelas de 1 segundo: silêncio/suave/médio/forte, somente relatório; ainda não muda a performance MIDI.

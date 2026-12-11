@@ -20,6 +20,11 @@ def main():
         print("Analise preliminar: {:.0f} BPM; primeiro ataque: {:.2f}s; {} ataques identificados".format(
             analysis.bpm, analysis.first_attack_seconds, len(analysis.attack_seconds)))
         print("ATENCAO: estimativa automatica; confira o andamento e o alinhamento no DAW.")
+        from .dynamics import analyze_dynamics
+        levels = analyze_dynamics(args.wav)
+        print("Dinamica por trechos (intensidade relativa ao maior trecho):")
+        for part in levels:
+            print("  {:.1f}-{:.1f}s: {}".format(part.start_seconds, part.end_seconds, part.level))
     else:
         data = make_midi(args.bars, args.bpm, args.intensity, args.seed, not args.quantized, args.swing)
     path = Path(args.output)
