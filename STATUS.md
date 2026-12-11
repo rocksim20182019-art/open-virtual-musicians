@@ -7,6 +7,8 @@
 - Geração de MIDI com andamento estimado e deslocamento do início.
 - Sete testes automáticos aprovados, incluindo áudio sintético de 100 BPM.
 
+- Controle inicial de swing no chimbal no modo MIDI manual.
+
 ## Limitações
 - Estimativa de andamento não validada em música real.
 - Não existe ainda escuta semântica, percepção de harmonia, estrutura ou aprendizado.

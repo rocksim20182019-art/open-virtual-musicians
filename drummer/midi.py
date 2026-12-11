@@ -16,9 +16,9 @@ def varlen(value):
         value >>= 7
     return bytes(digits)
 
-def create_events(bars=4, bpm=92, intensity=0.65, seed=7, humanize=True):
-    if not 1 <= bars <= 256 or not 30 <= bpm <= 300 or not 0 <= intensity <= 1:
-        raise ValueError("bars 1..256; bpm 30..300; intensity 0..1")
+def create_events(bars=4, bpm=92, intensity=0.65, seed=7, humanize=True, swing=0.0):
+    if not 1 <= bars <= 256 or not 30 <= bpm <= 300 or not 0 <= intensity <= 1 or not 0 <= swing <= 0.4:
+        raise ValueError("bars 1..256; bpm 30..300; intensity 0..1; swing 0..0.4")
     rng = random.Random(seed)
     events = []
     def hit(tick, note, velocity, duration=65):
@@ -38,17 +38,17 @@ def create_events(bars=4, bpm=92, intensity=0.65, seed=7, humanize=True):
             hit(base + beat * TPQ, NOTES["snare"], 78 + intensity * 29)
         for step in range(8):
             vel = 56 + intensity * 20 + (11 if step % 2 == 0 else -6)
-            hit(base + step * (TPQ // 2), NOTES["closed_hat"], vel, duration=42)
+            hit(base + step * (TPQ // 2) + (round(TPQ * swing) if step % 2 else 0), NOTES["closed_hat"], vel, duration=42)
         if bar == bars - 1 and bars > 1:
             hit(base + 3 * TPQ + TPQ // 2, NOTES["high_tom"], 78)
             hit(base + 3 * TPQ + 3 * TPQ // 4, NOTES["mid_tom"], 85)
     return sorted(events, key=lambda item: (item[0], item[1]))
 
-def make_midi(bars=4, bpm=92, intensity=0.65, seed=7, humanize=True):
-    events = create_events(bars, bpm, intensity, seed, humanize)
+def make_midi(bars=4, bpm=92, intensity=0.65, seed=7, humanize=True, swing=0.0):
+    events = create_events(bars, bpm, intensity, seed, humanize, swing)
     tempo = round(60_000_000 / bpm)
     track = bytearray()
-    track += b"\\x00\\xff\\x51\\x03".replace(b"\\x00", b"\x00").replace(b"\\xff", b"\xff").replace(b"\\x51", b"\x51").replace(b"\\x03", b"\x03") + tempo.to_bytes(3, "big")
+    track += bytes([0, 255, 81, 3]) + tempo.to_bytes(3, "big")
     previous = 0
     for tick, _, message in events:
         track += varlen(tick - previous) + message

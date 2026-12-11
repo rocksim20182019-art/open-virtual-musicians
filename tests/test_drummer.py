@@ -20,6 +20,11 @@ class TestDrummer(unittest.TestCase):
             with self.assertRaises(ValueError):
                 make_midi(**kwargs)
 
+    def test_swing(self):
+        self.assertNotEqual(make_midi(humanize=False, swing=0.0), make_midi(humanize=False, swing=0.16))
+        with self.assertRaises(ValueError):
+            make_midi(swing=0.5)
+
     def test_varlen(self):
         self.assertEqual(varlen(0), bytes([0]))
         self.assertEqual(varlen(128), bytes([0x81, 0]))

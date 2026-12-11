@@ -11,6 +11,7 @@ def main():
     parser.add_argument("--bpm", type=int, default=92)
     parser.add_argument("--intensity", type=float, default=0.65)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--swing", type=float, default=0.0, help="Atraso nos contratempos do chimbal: 0.0 a 0.4 (modo manual)")
     parser.add_argument("--quantized", action="store_true", help="Sem microvariação temporal no modo manual")
     args = parser.parse_args()
     if args.wav:
@@ -20,7 +21,7 @@ def main():
             analysis.bpm, analysis.first_attack_seconds, len(analysis.attack_seconds)))
         print("ATENCAO: estimativa automatica; confira o andamento e o alinhamento no DAW.")
     else:
-        data = make_midi(args.bars, args.bpm, args.intensity, args.seed, not args.quantized)
+        data = make_midi(args.bars, args.bpm, args.intensity, args.seed, not args.quantized, args.swing)
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
