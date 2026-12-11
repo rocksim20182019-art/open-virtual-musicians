@@ -1,4 +1,5 @@
 # Histórico
 
 2026-12-10: concepção do projeto Open Virtual Musicians.
-2026-12-11: estrutura criada; GitHub sincronizado; primeiro gerador MIDI independente de bibliotecas externas implementado, com cinco testes aprovados.
+2026-12-11: GitHub sincronizado; primeiro motor MIDI com testes.
+2026-12-11: analisador WAV PCM 16-bit e estimativa inicial de BPM e ataques; MIDI sincronizado; sete testes aprovados.

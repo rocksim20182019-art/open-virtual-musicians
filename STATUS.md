@@ -1,17 +1,20 @@
 # Estado do projeto — 11/12/2026
 
 ## Concluído
-- iMac Monterey conectado pelo Desktop Commander.
-- GitHub sincronizado via chave SSH de implantação.
-- Motor inicial de bateria MIDI: 4/4, bumbo, caixa, chimbal, pequena virada, variação de dinâmica e tempo.
-- Cinco testes automáticos aprovados; arquivo de demonstração gerado.
+- Desktop Commander online no iMac Monterey; GitHub sincronizado por SSH.
+- Motor de bateria MIDI em 4/4, com humanização leve.
+- Primeiro analisador WAV PCM 16-bit (mono/estéreo) e estimativa de ataques/tempo.
+- Geração de MIDI com andamento estimado e deslocamento do início.
+- Sete testes automáticos aprovados, incluindo áudio sintético de 100 BPM.
 
-## Limitações atuais
-- O motor ainda NÃO escuta WAV, entende arranjo, conversa ou aprende com referências.
-- O instrumento virtual pode exigir mapeamento MIDI adaptado.
-- O Mac mini High Sierra ainda precisa ser configurado para obter o código do GitHub.
+## Limitações
+- Estimativa de andamento não validada em música real.
+- Não existe ainda escuta semântica, percepção de harmonia, estrutura ou aprendizado.
+- Acompanhamento usa padrão genérico 4/4 sincronizado; não reage individualmente aos instrumentos.
+- Mac mini doméstico ainda não está configurado para acessar o repositório.
 
 ## Próximos passos
-1. Importar bateria_demo.mid no Logic Pro / Addictive Drums 2 e conferir o mapeamento.
-2. Desenvolver análise rítmica de uma base WAV.
-3. Planejar SSH e sincronização no Mac mini doméstico.
+1. Testar WAV real de guitarra/baixo e verificar BPM, alinhamento e erros.
+2. Melhorar algoritmo e criar interpretação dos acentos.
+3. Adaptar mapeamento MIDI no Logic e Addictive Drums 2.
+4. Configurar sincronização doméstica no High Sierra.

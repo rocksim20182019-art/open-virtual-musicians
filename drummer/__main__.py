@@ -1,22 +1,30 @@
-"""Execução: python3 -m drummer --output bateria.mid"""
+"""CLI do primeiro baterista — Open Virtual Musicians."""
 import argparse
 from pathlib import Path
 from .midi import make_midi
 
 def main():
-    parser = argparse.ArgumentParser(description="Primeiro baterista MIDI — Open Virtual Musicians")
+    parser = argparse.ArgumentParser(description="Baterista MIDI Open Virtual Musicians")
     parser.add_argument("--output", default="bateria_demo.mid")
+    parser.add_argument("--wav", help="Base WAV PCM 16-bit (mono/estéreo), tempo aproximadamente constante")
     parser.add_argument("--bars", type=int, default=4)
     parser.add_argument("--bpm", type=int, default=92)
     parser.add_argument("--intensity", type=float, default=0.65)
     parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--quantized", action="store_true", help="Sem microvariação temporal")
+    parser.add_argument("--quantized", action="store_true", help="Sem microvariação temporal no modo manual")
     args = parser.parse_args()
-    data = make_midi(args.bars, args.bpm, args.intensity, args.seed, not args.quantized)
+    if args.wav:
+        from .follow import follow_wav
+        analysis, data = follow_wav(args.wav, args.intensity, args.seed)
+        print("Analise preliminar: {:.0f} BPM; primeiro ataque: {:.2f}s; {} ataques identificados".format(
+            analysis.bpm, analysis.first_attack_seconds, len(analysis.attack_seconds)))
+        print("ATENCAO: estimativa automatica; confira o andamento e o alinhamento no DAW.")
+    else:
+        data = make_midi(args.bars, args.bpm, args.intensity, args.seed, not args.quantized)
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-    print("MIDI criado: {} ({} bytes; {} BPM; {} compassos)".format(path, len(data), args.bpm, args.bars))
+    print("Arquivo MIDI criado: {} ({} bytes)".format(path, len(data)))
 
 if __name__ == "__main__":
     main()
